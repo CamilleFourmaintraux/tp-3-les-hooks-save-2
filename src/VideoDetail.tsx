@@ -1,7 +1,10 @@
 import { FormEvent } from 'react';
 import data, { comments } from './data';
+import {useState} from 'react';
 
 export default function VideoDetail() {
+	const [likes, setlikes] = useState(24);
+	const [dislikes, setdislikes] = useState(28);
 	const randomIndex = Math.floor(Math.random() * data.length),
 		{ title, description, file } = data[randomIndex];
 
@@ -20,6 +23,10 @@ export default function VideoDetail() {
 			></video>
 			<header>
 				<h1>{title}</h1>
+				<div className="likesContainer">
+					<button className="like" onClick={()=>setlikes(likes+1)}>{likes}</button>
+					<button className="dislike" onClick={()=>setdislikes(dislikes+1)}>{dislikes}</button>
+				</div>
 			</header>
 			{description && <p>{description}</p>}
 			<aside className="commentList">
